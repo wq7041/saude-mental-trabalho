@@ -14,8 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
     <style>
         :root {
@@ -294,6 +293,186 @@
             z-index: 1;
         }
 
+        /* Subpáginas ocultas */
+        .subpage {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: var(--bg-deep);
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 24px 60px;
+        }
+        .subpage.active {
+            display: flex;
+        }
+        .subpage-back {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 2100;
+            background: var(--bg-glass-strong);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(16px);
+            transition: all var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .subpage-back:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+        .subpage-content {
+            max-width: 800px;
+            width: 100%;
+        }
+        .subpage-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .breathing-exercise {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .breathing-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient-blue-purple);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            transition: transform 0.1s;
+            box-shadow: var(--glow-blue);
+        }
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            background: var(--gradient-cyan-teal);
+        }
+        .breathing-circle.exhale {
+            transform: scale(0.8);
+            background: var(--gradient-blue-purple);
+        }
+        .breathing-timer {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0;
+            font-family: var(--font-mono);
+        }
+        .emotion-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .emotion-btn {
+            font-size: 2.5rem;
+            background: none;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .emotion-btn:hover,
+        .emotion-btn.selected {
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.15);
+            transform: scale(1.1);
+        }
+        .diary-entries {
+            margin-top: 30px;
+        }
+        .diary-entry {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .task-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .task-list li {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            padding: 12px 18px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .task-list li input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-cyan);
+        }
+        .quote-box {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 20px 0;
+        }
+        .support-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient-blue-purple);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .support-links a {
+            display: block;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+        .support-links a:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        /* resto do CSS existente mantido */
         .navbar {
             position: fixed;
             top: 16px;
@@ -1034,6 +1213,7 @@
             transition: all var(--transition-smooth);
             position: relative;
             overflow: hidden;
+            cursor: pointer;
         }
         .solution-card:hover {
             border-color: var(--border-glass-hover);
@@ -1244,6 +1424,9 @@
                 height: 30px;
                 font-size: 0.9rem;
             }
+            .subpage-title {
+                font-size: 1.8rem;
+            }
         }
     </style>
 </head>
@@ -1271,7 +1454,7 @@
     <div class="floating-particles" id="floatingParticles"></div>
 
     <!-- Main Wrapper -->
-    <div class="main-wrapper">
+    <div class="main-wrapper" id="mainWrapper">
 
         <!-- Navbar -->
         <nav class="navbar" id="navbar">
@@ -1569,7 +1752,7 @@
             </div>
         </section>
 
-        <!-- SOLUÇÃO DIGITAL -->
+        <!-- SOLUÇÃO DIGITAL (PLATAFORMA) -->
         <section class="section" id="solucao">
             <div class="section-header reveal">
                 <span class="section-label">Solução Digital</span>
@@ -1580,35 +1763,41 @@
                 <div class="accent-line"></div>
             </div>
             <div class="solution-grid">
-                <div class="solution-card reveal reveal-delay-1">
+                <!-- 1. Exercícios de Respiração -->
+                <div class="solution-card reveal reveal-delay-1" onclick="window.location.hash='exercicios'">
                     <span class="solution-card-icon">🧘</span>
                     <h4 class="solution-card-title">Exercícios de Respiração</h4>
                     <p class="solution-card-text">Técnicas guiadas para reduzir a ansiedade e melhorar o foco.</p>
                 </div>
-                <div class="solution-card reveal reveal-delay-2">
+                <!-- 2. Diário Emocional -->
+                <div class="solution-card reveal reveal-delay-2" onclick="window.location.hash='diario'">
                     <span class="solution-card-icon">📝</span>
                     <h4 class="solution-card-title">Diário Emocional</h4>
                     <p class="solution-card-text">Registre sentimentos e acompanhe sua evolução com gráficos pessoais.</p>
                 </div>
-                <div class="solution-card reveal reveal-delay-3">
-                    <span class="solution-card-icon">💬</span>
-                    <h4 class="solution-card-title">Espaço de Apoio</h4>
-                    <p class="solution-card-text">Canal de escuta ativa com profissionais para suporte emocional.</p>
-                </div>
-                <div class="solution-card reveal reveal-delay-4">
+                <!-- 3. Agenda do Bem-Estar -->
+                <div class="solution-card reveal reveal-delay-3" onclick="window.location.hash='agenda'">
                     <span class="solution-card-icon">📅</span>
                     <h4 class="solution-card-title">Agenda do Bem-Estar</h4>
                     <p class="solution-card-text">Organize estudos com pausas estratégicas e lembretes de autocuidado.</p>
                 </div>
-                <div class="solution-card reveal reveal-delay-1">
+                <!-- 4. Frases Motivacionais -->
+                <div class="solution-card reveal reveal-delay-4" onclick="window.location.hash='frases'">
                     <span class="solution-card-icon">🌟</span>
                     <h4 class="solution-card-title">Frases Motivacionais</h4>
                     <p class="solution-card-text">Mensagens diárias para inspirar e fortalecer a autoestima.</p>
                 </div>
-                <div class="solution-card reveal reveal-delay-2">
+                <!-- 5. Painel Pessoal -->
+                <div class="solution-card reveal reveal-delay-1" onclick="window.location.hash='painel'">
                     <span class="solution-card-icon">📊</span>
                     <h4 class="solution-card-title">Painel Pessoal</h4>
                     <p class="solution-card-text">Visualize seu progresso em bem-estar com metas personalizadas.</p>
+                </div>
+                <!-- 6. Espaço de Apoio (último) -->
+                <div class="solution-card reveal reveal-delay-2" onclick="window.location.hash='apoio'">
+                    <span class="solution-card-icon">💬</span>
+                    <h4 class="solution-card-title">Espaço de Apoio</h4>
+                    <p class="solution-card-text">Canal de escuta ativa com profissionais para suporte emocional.</p>
                 </div>
             </div>
         </section>
@@ -1720,6 +1909,103 @@
         <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
             <i class="fa-solid fa-arrow-up"></i>
         </button>
+    </div>
+
+    <!-- SUBPÁGINAS -->
+    <!-- Exercícios de Respiração -->
+    <div class="subpage" id="subpage-exercicios">
+        <button class="subpage-back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div class="subpage-content">
+            <h2 class="subpage-title">🧘 Exercícios de Respiração</h2>
+            <p style="text-align:center; margin-bottom:30px;">Escolha uma técnica e siga o círculo por 2 minutos.</p>
+            <div class="breathing-exercise" id="breathingBox">
+                <h3 id="breathingName">Respiração Diafragmática</h3>
+                <div class="breathing-circle" id="breathingCircle">Inspira</div>
+                <div class="breathing-timer" id="breathingTimer">02:00</div>
+                <button class="btn btn-primary" id="breathingStart">Iniciar</button>
+                <div style="margin-top:15px;">
+                    <button class="btn btn-sm btn-secondary" onclick="switchBreathing(0)">Diafragmática</button>
+                    <button class="btn btn-sm btn-secondary" onclick="switchBreathing(1)">4-7-8</button>
+                    <button class="btn btn-sm btn-secondary" onclick="switchBreathing(2)">Box Breathing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diário Emocional -->
+    <div class="subpage" id="subpage-diario">
+        <button class="subpage-back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div class="subpage-content">
+            <h2 class="subpage-title">📝 Diário Emocional</h2>
+            <p style="text-align:center;">Como você está se sentindo agora?</p>
+            <div class="emotion-selector" id="emotionSelector">
+                <button class="emotion-btn" data-emotion="😊">😊</button>
+                <button class="emotion-btn" data-emotion="😐">😐</button>
+                <button class="emotion-btn" data-emotion="😢">😢</button>
+            </div>
+            <textarea id="diaryText" rows="4" placeholder="Escreva sobre seu dia..." style="width:100%; background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:15px; color:#fff; font-family:var(--font-body); resize:vertical;"></textarea>
+            <button class="btn btn-primary" onclick="saveDiary()" style="margin-top:15px;">Salvar</button>
+            <div class="diary-entries" id="diaryEntries"></div>
+        </div>
+    </div>
+
+    <!-- Agenda do Bem-Estar -->
+    <div class="subpage" id="subpage-agenda">
+        <button class="subpage-back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div class="subpage-content">
+            <h2 class="subpage-title">📅 Agenda do Bem-Estar</h2>
+            <p style="text-align:center;">Planeje suas tarefas com pausas para autocuidado.</p>
+            <input type="text" id="taskInput" placeholder="Nova tarefa..." style="width:100%; background:var(--bg-glass); border:1px solid var(--border-glass); border-radius:var(--radius-md); padding:12px; color:#fff; margin:15px 0;">
+            <button class="btn btn-primary" onclick="addTask()">Adicionar</button>
+            <ul class="task-list" id="taskList"></ul>
+            <div style="margin-top:20px; padding:20px; background:var(--bg-glass); border-radius:var(--radius-md);">
+                <h4>💡 Dica de pausa</h4>
+                <p>A cada 50 minutos de estudo, faça uma pausa de 10 minutos. Levante, alongue-se e beba água.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frases Motivacionais -->
+    <div class="subpage" id="subpage-frases">
+        <button class="subpage-back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div class="subpage-content">
+            <h2 class="subpage-title">🌟 Frases Motivacionais</h2>
+            <div class="quote-box" id="quoteDisplay">"Acredite em você mesmo e tudo será possível."</div>
+            <button class="btn btn-primary" onclick="newQuote()">Nova Frase</button>
+            <button class="btn btn-secondary" onclick="favoriteQuote()" style="margin-left:10px;"><i class="fa-regular fa-heart"></i> Favoritar</button>
+            <div class="diary-entries" id="favQuotes" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
+    <!-- Painel Pessoal -->
+    <div class="subpage" id="subpage-painel">
+        <button class="subpage-back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div class="subpage-content">
+            <h2 class="subpage-title">📊 Painel Pessoal</h2>
+            <p style="text-align:center;">Acompanhe seu bem-estar esta semana (exemplo).</p>
+            <div class="chart-container" style="height:350px;">
+                <canvas id="chartPainel"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Espaço de Apoio -->
+    <div class="subpage" id="subpage-apoio">
+        <button class="subpage-back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+        <div class="subpage-content">
+            <h2 class="subpage-title">💬 Espaço de Apoio</h2>
+            <p style="text-align:center;">Você não está sozinho. Conte com esses recursos.</p>
+            <div class="support-number">188</div>
+            <p style="text-align:center; font-size:1.2rem;">Central de Valorização da Vida (CVV)</p>
+            <p style="text-align:center;">Ligue gratuitamente ou acesse o chat online 24h.</p>
+            <div class="support-links">
+                <a href="https://www.cvv.org.br" target="_blank"><i class="fa-solid fa-globe"></i> Site do CVV</a>
+                <a href="https://www.cvv.org.br/chat" target="_blank"><i class="fa-solid fa-comments"></i> Chat Online</a>
+                <a href="https://www.gov.br/saude" target="_blank"><i class="fa-solid fa-hospital"></i> Ministério da Saúde</a>
+                <a href="https://www.setembroamarelo.com" target="_blank"><i class="fa-solid fa-ribbon"></i> Setembro Amarelo</a>
+                <a href="https://www.paho.org" target="_blank"><i class="fa-solid fa-earth-americas"></i> OPAS/OMS</a>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -1873,7 +2159,7 @@
             const gridColor = 'rgba(255,255,255,0.06)';
             const textColor = '#b8b8d0';
 
-            // Linha - Tendência Temporal (dados corrigidos)
+            // Linha
             const ctxLinha = document.getElementById('chartLinha');
             if (ctxLinha) {
                 new Chart(ctxLinha, {
@@ -1911,10 +2197,8 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
-                                    padding: 24, color: textColor, font: { size: 12 } } },
-                        },
+                        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
+                                padding: 24, color: textColor, font: { size: 12 } } } },
                         scales: {
                             y: { beginAtZero: false, min: 2, max: 5, ticks: { callback: v => v + '%', stepSize: 0.5,
                                     color: textColor }, grid: { color: gridColor } },
@@ -1924,24 +2208,19 @@
                 });
             }
 
-            // Barras - Capitais Selecionadas 2019 (dados reais)
+            // Barras
             const ctxBarras = document.getElementById('chartBarras');
             if (ctxBarras) {
                 new Chart(ctxBarras, {
                     type: 'bar',
                     data: {
-                        labels: ['Curitiba', 'São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Fortaleza',
-                            'Salvador'],
+                        labels: ['Curitiba', 'São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Fortaleza', 'Salvador'],
                         datasets: [{
                             label: '% sem amigos próximos (2019)',
                             data: [2.6, 2.6, 2.1, 3.1, 3.8, 5.7],
                             backgroundColor: [
-                                'rgba(6,182,212,0.8)',
-                                'rgba(74,108,247,0.5)',
-                                'rgba(74,108,247,0.5)',
-                                'rgba(74,108,247,0.5)',
-                                'rgba(74,108,247,0.5)',
-                                'rgba(74,108,247,0.5)',
+                                'rgba(6,182,212,0.8)', 'rgba(74,108,247,0.5)', 'rgba(74,108,247,0.5)',
+                                'rgba(74,108,247,0.5)', 'rgba(74,108,247,0.5)', 'rgba(74,108,247,0.5)'
                             ],
                             borderColor: [cyan, blue, blue, blue, blue, blue],
                             borderWidth: 2,
@@ -1962,7 +2241,7 @@
                 });
             }
 
-            // Rosca - Distribuição por Sexo 2019 Total Capitais
+            // Rosca
             const ctxRosca = document.getElementById('chartRosca');
             if (ctxRosca) {
                 new Chart(ctxRosca, {
@@ -1980,15 +2259,13 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
-                                    padding: 20, color: textColor, font: { size: 12 } } },
-                        },
+                        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
+                                padding: 20, color: textColor, font: { size: 12 } } } },
                     },
                 });
             }
 
-            // Radar - Fatores Relacionados (ilustrativo baseado na literatura)
+            // Radar
             const ctxRadar = document.getElementById('chartRadar');
             if (ctxRadar) {
                 new Chart(ctxRadar, {
@@ -2015,20 +2292,16 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
-                                    padding: 20, color: textColor, font: { size: 10 } } },
-                        },
-                        scales: {
-                            r: { min: 0, max: 100, ticks: { display: false, stepSize: 20 },
+                        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
+                                padding: 20, color: textColor, font: { size: 10 } } } },
+                        scales: { r: { min: 0, max: 100, ticks: { display: false, stepSize: 20 },
                                 grid: { color: 'rgba(255,255,255,0.08)' },
-                                pointLabels: { color: textColor, font: { size: 10 } } },
-                        },
+                                pointLabels: { color: textColor, font: { size: 10 } } } },
                     },
                 });
             }
 
-            // Área - Pública vs Privada (Total Capitais)
+            // Área
             const ctxArea = document.getElementById('chartArea');
             if (ctxArea) {
                 new Chart(ctxArea, {
@@ -2062,10 +2335,8 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: {
-                            legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
-                                    padding: 24, color: textColor, font: { size: 12 } } },
-                        },
+                        plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyleWidth: 8,
+                                padding: 24, color: textColor, font: { size: 12 } } } },
                         scales: {
                             y: { beginAtZero: false, min: 1, max: 6, ticks: { callback: v => v + '%',
                                     color: textColor }, grid: { color: gridColor } },
@@ -2090,8 +2361,7 @@
                             card.style.opacity = '0';
                             card.style.transform = 'translateY(20px)';
                             requestAnimationFrame(() => {
-                                card.style.transition =
-                                    'opacity 0.5s ease, transform 0.5s ease';
+                                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
                                 card.style.opacity = '1';
                                 card.style.transform = 'translateY(0)';
                             });
@@ -2104,7 +2374,7 @@
                 });
             });
 
-            // Parallax suave no Hero
+            // Parallax
             const heroVisual = document.querySelector('.hero-svg-container');
             if (heroVisual && window.innerWidth > 768) {
                 window.addEventListener('scroll', () => {
@@ -2114,6 +2384,244 @@
                         heroVisual.style.transform = `translateY(${scrollY * 0.25}px)`;
                     }
                 });
+            }
+
+            // ============ SUBPÁGINAS LOGIC ============
+            const subpages = {
+                exercicios: document.getElementById('subpage-exercicios'),
+                diario: document.getElementById('subpage-diario'),
+                agenda: document.getElementById('subpage-agenda'),
+                frases: document.getElementById('subpage-frases'),
+                painel: document.getElementById('subpage-painel'),
+                apoio: document.getElementById('subpage-apoio')
+            };
+            const mainWrapper = document.getElementById('mainWrapper');
+
+            function showSubpage(hash) {
+                Object.values(subpages).forEach(sp => sp.classList.remove('active'));
+                if (subpages[hash]) {
+                    subpages[hash].classList.add('active');
+                    mainWrapper.style.display = 'none';
+                    window.scrollTo(0, 0);
+                    // Disparar gráfico do painel se necessário
+                    if (hash === 'painel') initPainelChart();
+                }
+            }
+
+            function hideAllSubpages() {
+                Object.values(subpages).forEach(sp => sp.classList.remove('active'));
+                mainWrapper.style.display = '';
+            }
+
+            window.addEventListener('hashchange', () => {
+                const hash = window.location.hash.replace('#', '');
+                if (subpages[hash]) {
+                    showSubpage(hash);
+                } else {
+                    hideAllSubpages();
+                }
+            });
+
+            // Inicialização ao carregar
+            if (window.location.hash) {
+                const hash = window.location.hash.replace('#', '');
+                if (subpages[hash]) showSubpage(hash);
+            }
+
+            // Subpáginas não devem exibir navbar? Vamos manter a navbar fora, então ok.
+            // Ajuste: os botões voltar usam history.back() que pode voltar ao hash anterior.
+
+            // ============ EXERCÍCIOS DE RESPIRAÇÃO ============
+            const breathingCircle = document.getElementById('breathingCircle');
+            const breathingTimer = document.getElementById('breathingTimer');
+            const breathingStart = document.getElementById('breathingStart');
+            const breathingName = document.getElementById('breathingName');
+            let breathingInterval, timerInterval;
+            let currentBreathing = 0; // 0: diafragmática, 1: 4-7-8, 2: box
+            const breathingPatterns = [
+                { name: 'Respiração Diafragmática', inhale: 4, exhale: 6 },
+                { name: 'Respiração 4-7-8', inhale: 4, hold: 7, exhale: 8 },
+                { name: 'Box Breathing', inhale: 4, hold: 4, exhale: 4, hold2: 4 }
+            ];
+
+            function switchBreathing(index) {
+                currentBreathing = index;
+                breathingName.textContent = breathingPatterns[index].name;
+                clearInterval(breathingInterval);
+                clearInterval(timerInterval);
+                breathingCircle.textContent = 'Pronto';
+                breathingCircle.classList.remove('inhale', 'exhale');
+                breathingTimer.textContent = '02:00';
+                breathingStart.disabled = false;
+            }
+            window.switchBreathing = switchBreathing;
+
+            breathingStart.addEventListener('click', () => {
+                breathingStart.disabled = true;
+                let timeLeft = 120; // 2 minutos
+                const pattern = breathingPatterns[currentBreathing];
+                let step = 0;
+                let stepTime = 0;
+                const steps = [];
+                if (currentBreathing === 0) {
+                    steps.push({ name: 'Inspira', time: pattern.inhale, class: 'inhale' });
+                    steps.push({ name: 'Expira', time: pattern.exhale, class: 'exhale' });
+                } else if (currentBreathing === 1) {
+                    steps.push({ name: 'Inspira', time: pattern.inhale, class: 'inhale' });
+                    steps.push({ name: 'Segura', time: pattern.hold, class: '' });
+                    steps.push({ name: 'Expira', time: pattern.exhale, class: 'exhale' });
+                } else {
+                    steps.push({ name: 'Inspira', time: pattern.inhale, class: 'inhale' });
+                    steps.push({ name: 'Segura', time: pattern.hold, class: '' });
+                    steps.push({ name: 'Expira', time: pattern.exhale, class: 'exhale' });
+                    steps.push({ name: 'Segura', time: pattern.hold2, class: '' });
+                }
+
+                function runStep() {
+                    if (timeLeft <= 0) {
+                        clearInterval(breathingInterval);
+                        clearInterval(timerInterval);
+                        breathingCircle.textContent = 'Fim';
+                        breathingCircle.classList.remove('inhale', 'exhale');
+                        breathingStart.disabled = false;
+                        return;
+                    }
+                    const s = steps[step % steps.length];
+                    breathingCircle.textContent = s.name;
+                    breathingCircle.classList.remove('inhale', 'exhale');
+                    if (s.class) breathingCircle.classList.add(s.class);
+                    stepTime = s.time;
+                    step++;
+                }
+                runStep();
+                breathingInterval = setInterval(() => {
+                    stepTime--;
+                    if (stepTime <= 0) runStep();
+                }, 1000);
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    const min = Math.floor(timeLeft / 60);
+                    const sec = timeLeft % 60;
+                    breathingTimer.textContent = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                    }
+                }, 1000);
+            });
+
+            // ============ DIÁRIO EMOCIONAL ============
+            let selectedEmotion = '';
+            document.getElementById('emotionSelector').addEventListener('click', (e) => {
+                if (e.target.classList.contains('emotion-btn')) {
+                    document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                    selectedEmotion = e.target.dataset.emotion;
+                }
+            });
+
+            function saveDiary() {
+                const text = document.getElementById('diaryText').value.trim();
+                if (!text && !selectedEmotion) return;
+                const entry = {
+                    emotion: selectedEmotion || '😐',
+                    text: text,
+                    date: new Date().toLocaleString('pt-BR')
+                };
+                let entries = JSON.parse(localStorage.getItem('diaryEntries') || '[]');
+                entries.unshift(entry);
+                localStorage.setItem('diaryEntries', JSON.stringify(entries));
+                document.getElementById('diaryText').value = '';
+                selectedEmotion = '';
+                document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('selected'));
+                renderDiary();
+            }
+            window.saveDiary = saveDiary;
+
+            function renderDiary() {
+                const entries = JSON.parse(localStorage.getItem('diaryEntries') || '[]');
+                const container = document.getElementById('diaryEntries');
+                container.innerHTML = entries.slice(0, 10).map(e => `
+                    <div class="diary-entry">
+                        <span style="font-size:2rem;">${e.emotion}</span>
+                        <div><strong>${e.date}</strong><br>${e.text}</div>
+                    </div>
+                `).join('');
+            }
+            renderDiary();
+
+            // ============ AGENDA ============
+            function addTask() {
+                const input = document.getElementById('taskInput');
+                const text = input.value.trim();
+                if (!text) return;
+                const li = document.createElement('li');
+                li.innerHTML = `<input type="checkbox"> <span>${text}</span>`;
+                document.getElementById('taskList').appendChild(li);
+                input.value = '';
+            }
+            window.addTask = addTask;
+
+            // ============ FRASES ============
+            const quotes = [
+                "Acredite em você mesmo e tudo será possível.",
+                "A jornada mais longa começa com um único passo.",
+                "Sua mente é um jardim, cultive pensamentos positivos.",
+                "Você é mais forte do que imagina.",
+                "Cada dia é uma nova chance para recomeçar.",
+                "O sucesso é a soma de pequenos esforços repetidos.",
+                "Não desista, grandes coisas levam tempo.",
+                "Seja a mudança que você deseja ver no mundo."
+            ];
+            function newQuote() {
+                const i = Math.floor(Math.random() * quotes.length);
+                document.getElementById('quoteDisplay').textContent = `"${quotes[i]}"`;
+            }
+            window.newQuote = newQuote;
+
+            function favoriteQuote() {
+                const text = document.getElementById('quoteDisplay').textContent;
+                let favs = JSON.parse(localStorage.getItem('favQuotes') || '[]');
+                if (!favs.includes(text)) {
+                    favs.unshift(text);
+                    localStorage.setItem('favQuotes', JSON.stringify(favs));
+                    renderFavs();
+                }
+            }
+            window.favoriteQuote = favoriteQuote;
+
+            function renderFavs() {
+                const favs = JSON.parse(localStorage.getItem('favQuotes') || '[]');
+                document.getElementById('favQuotes').innerHTML = favs.map(q => `<div class="diary-entry">${q}</div>`).join('');
+            }
+            renderFavs();
+
+            // ============ PAINEL PESSOAL ============
+            function initPainelChart() {
+                const ctx = document.getElementById('chartPainel');
+                if (ctx && !ctx.chart) {
+                    ctx.chart = new Chart(ctx, {
+                        type: 'radar',
+                        data: {
+                            labels: ['Sono', 'Humor', 'Energia', 'Foco', 'Ansiedade (inv)', 'Social'],
+                            datasets: [{
+                                label: 'Esta semana',
+                                data: [70, 65, 80, 60, 45, 75],
+                                borderColor: cyan,
+                                backgroundColor: 'rgba(6,182,212,0.2)',
+                                borderWidth: 2,
+                                pointBackgroundColor: cyan,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { r: { min: 0, max: 100, ticks: { display: false },
+                                    grid: { color: 'rgba(255,255,255,0.08)' },
+                                    pointLabels: { color: textColor } } }
+                        }
+                    });
+                }
             }
 
             console.log('🚀 Mente em Equilíbrio — Dados reais IBGE/PeNSE carregados.');
